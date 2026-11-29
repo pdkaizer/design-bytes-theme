@@ -1,0 +1,49 @@
+# Design Bytes robots.txt
+# Served by Ghost from the theme in place of its default robots.txt.
+# Keeps Ghost's default rules and adds how AI may use the content.
+#
+# Content Signals (https://contentsignals.org):
+#   search=yes    search engines may index and link to pages
+#   ai-input=yes  AI tools may read pages to answer questions and cite them
+#   ai-train=no   pages may not be used to train AI models
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /ghost/
+Disallow: /email/
+Disallow: /members/api/comments/counts/
+Disallow: /r/
+Disallow: /webmentions/receive/
+Disallow: /.ghost/analytics/api/
+
+# AI search and answer crawlers, which fetch pages to cite them: allowed.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /ghost/
+Disallow: /email/
+Disallow: /members/api/comments/counts/
+Disallow: /r/
+Disallow: /webmentions/receive/
+Disallow: /.ghost/analytics/api/
+
+# AI training crawlers: not allowed.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+Sitemap: https://design-bytes.com/sitemap.xml

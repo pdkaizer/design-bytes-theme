@@ -13,7 +13,7 @@
     "scripts": {
         "dev": "rollup -c --environment BUILD:development -w",
         "build": "rollup -c --environment BUILD:production",
-        "zip": "pnpm build && bestzip $npm_package_name.zip assets/* partials/* *.hbs package.json",
+        "zip": "pnpm build && bestzip $npm_package_name.zip assets/* partials/* *.hbs package.json robots.txt",
         "test": "gscan .",
         "pretest": "pnpm zip",
         "test:ci": "gscan --fatal --verbose .",
