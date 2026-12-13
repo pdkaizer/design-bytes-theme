@@ -55,6 +55,23 @@
     grid-column: 1 / -1;
 }
 
+/* Even variant (Resources under the hero): every item the same size, at
+   most two across. Each column is at least half the row, so a third never
+   fits; below 2 × 22rem it drops to one column. */
+.gh-postfeed.is-even {
+    --feed-column-gap: var(--space-10);
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(max(22rem, (100% - var(--feed-column-gap)) / 2), 100%), 1fr)
+    );
+    column-gap: var(--feed-column-gap);
+
+    & > :first-child {
+        grid-column: auto;
+    }
+}
+
 /* List variant (Bytes): one column at a readable width, items divided by
    rules instead of gaps. */
 .gh-postfeed.is-list {

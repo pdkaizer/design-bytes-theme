@@ -80,6 +80,8 @@ partials/             site header, site footer, card, theme toggle, icons
 
 `/resources/` lists every post tagged **Resource**, using `resources.hbs`. It's a collection rather than a channel, so Resources stay out of the home feed and the untyped "Read next" list. Each type tag (Article, Byte, Resource) also gives its posts a pill linking to the section, and a "More …" list at the end of the post.
 
+To give `/resources/` a hero, switch on **Feature this post** for a Resource in Ghost admin. The newest featured Resource shows large above the grid on page 1, and the grid below it shows the rest two across at the same size. With no featured Resource, the page is the plain grid.
+
 ## Robots and AI use
 
 [robots.txt](robots.txt) in the theme replaces Ghost's default. It keeps Ghost's rules and adds [Content Signals](https://contentsignals.org): `search=yes, ai-input=yes, ai-train=no`. Search engines and AI answer tools (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, Perplexity) may read and cite pages. AI training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot and others) are disallowed. Ghost still generates `llms.txt`, `llms-full.txt` and a `.md` version of each post.
