@@ -1,0 +1,99 @@
+/* Featured Resource hero (resources.hbs)
+   A large panel above the Resources grid. Stacks in a narrow slot; image
+   and text side by side in a wide one. The whole panel is clickable via a
+   stretched ::after on the title link, like the post card.
+/* ---------------------------------------------------------- */
+
+.gh-resource-hero {
+    --hero-bg: var(--color-surface);
+    --hero-border: var(--color-border);
+    --hero-radius: var(--radius-md);
+    --hero-padding: var(--space-6);
+    --hero-gap: var(--space-6);
+    --hero-title-size: var(--step-3);
+    --hero-image-ratio: 16 / 9;
+
+    position: relative;
+    container-type: inline-size;
+    background-color: var(--hero-bg);
+    border: 1px solid var(--hero-border);
+    border-radius: var(--hero-radius);
+
+    &:has(.gh-resource-hero-link:focus-visible) {
+        outline: var(--focus-ring);
+        outline-offset: var(--space-2);
+    }
+}
+
+.gh-resource-hero-inner {
+    display: grid;
+    gap: var(--hero-gap);
+    padding: var(--hero-padding);
+}
+
+.gh-resource-hero-image {
+    inline-size: 100%;
+    aspect-ratio: var(--hero-image-ratio);
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+.gh-resource-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-4);
+}
+
+.gh-resource-hero-kicker {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.gh-resource-hero-title {
+    font-size: var(--hero-title-size);
+}
+
+.gh-resource-hero-link {
+    &:hover {
+        color: var(--color-link);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+}
+
+.gh-resource-hero-excerpt {
+    color: var(--color-text-muted);
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+}
+
+.gh-resource-hero-button {
+    margin-block-start: var(--space-2);
+}
+
+/* Wide slot: more room, image and text side by side. */
+@container (width > 48rem) {
+    .gh-resource-hero-inner {
+        --hero-padding: var(--space-10);
+        --hero-gap: var(--space-10);
+        --hero-title-size: var(--step-4);
+        --hero-image-ratio: 4 / 3;
+
+        &:has(.gh-resource-hero-picture) {
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+    }
+}

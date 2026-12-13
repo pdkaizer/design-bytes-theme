@@ -3,6 +3,11 @@
 Resources section: every post tagged "resource", routed at /resources/ by
 routes.yaml (a collection with data: tag.resource, so Resources stay out of
 the home feed). Image-led card grid, like Articles.
+
+Hero: the newest Resource with "Feature this post" switched on in Ghost
+admin is shown large above the grid on page 1 and left out of the grid,
+which then shows every card the same size (.is-even).
+With no featured Resource the page is the plain grid.
 --}}
 
 <div class="gh-page">
@@ -15,11 +20,33 @@ the home feed). Image-led card grid, like Articles.
             {{/tag}}
         </header>
 
-        <div class="gh-postfeed">
-        {{#foreach posts}}
-            {{> "card" page=../pagination.page}}
-        {{/foreach}}
-        </div>
+        {{#match pagination.page 1}}
+            {{#get "posts" filter="tag:resource+featured:true" limit="1" as |hero|}}
+                {{#foreach hero}}
+                    {{> "resource-hero"}}
+                {{/foreach}}
+                <div class="gh-postfeed is-even">
+                {{#foreach ../posts}}
+                    {{^match id "=" hero.[0].id}}
+                        {{!-- page=0 keeps the first card's image the same height as the rest. --}}
+                        {{> "card" page=0}}
+                    {{/match}}
+                {{/foreach}}
+                </div>
+            {{else}}
+                <div class="gh-postfeed">
+                {{#foreach posts}}
+                    {{> "card" page=1}}
+                {{/foreach}}
+                </div>
+            {{/get}}
+        {{else}}
+            <div class="gh-postfeed">
+            {{#foreach posts}}
+                {{> "card" page=../pagination.page}}
+            {{/foreach}}
+            </div>
+        {{/match}}
 
         <noscript>
             <div class="gh-pagination">{{pagination}}</div>
