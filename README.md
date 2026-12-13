@@ -72,6 +72,8 @@ partials/             site header, site footer, card, theme toggle, icons
 *.hbs                 page templates
 ```
 
+**Home page sign-up.** On page 1 of the home page, the standard sign-up panel sits as a full-width band after the lead post. It's hidden for signed-in members.
+
 ## Sections: Articles, Bytes and Resources
 
 `/articles/` and `/bytes/` list every post tagged **Article** or **Byte**, using `articles.hbs` and `bytes.hbs`. They're defined in [routes.yaml](routes.yaml), and [redirects.yaml](redirects.yaml) sends the old `/recent-bytes/` page to `/bytes/`. Neither file is part of the theme zip. Upload both in Ghost admin under **Settings → Labs** (Routes and Redirects). Each section's intro text is its tag's description in Ghost admin.

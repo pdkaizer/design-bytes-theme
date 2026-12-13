@@ -8,6 +8,18 @@
 
             {{> "card" page=../pagination.page }} {{!-- partials/card.hbs --}}
 
+            {{!-- Newsletter sign-up as a full-width band after the lead post,
+                  on page 1 only, for readers who aren't signed in. --}}
+            {{#if @first}}
+            {{#match ../pagination.page 1}}
+            {{#if @site.members_enabled}}
+            {{^if @member}}
+                {{> "newsletter-cta-panel"}}
+            {{/if}}
+            {{/if}}
+            {{/match}}
+            {{/if}}
+
         {{/foreach}}
         </div>
 

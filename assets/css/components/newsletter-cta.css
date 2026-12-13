@@ -56,6 +56,13 @@
     }
 }
 
+/* In a post feed (home page, after the lead post): a full-width band in
+   the grid, spaced by the grid's own gap. */
+.gh-postfeed > .gh-cta {
+    grid-column: 1 / -1;
+    margin-block: 0;
+}
+
 /* A post or page with a Signup card in its content already has a sign-up
    form (styled to match, ghost/signup-card.css), so skip this one. */
 .gh-article:has(.kg-signup-card) .gh-cta {
