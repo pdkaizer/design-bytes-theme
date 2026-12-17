@@ -64,6 +64,16 @@
 
     <footer class="gh-footer gh-canvas">
 
+        {{> "share"}}
+
+        {{!-- AI disclosure: posts with the internal tag #ai-assisted show the
+              "AI disclosure" theme setting here, under the share links. --}}
+        {{#has tag="#ai-assisted"}}
+            {{#if @custom.ai_disclosure}}
+                <p class="gh-ai-note">{{@custom.ai_disclosure}}</p>
+            {{/if}}
+        {{/has}}
+
         {{> "series-note"}}
 
         <div class="gh-post-authors">

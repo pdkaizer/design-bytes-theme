@@ -1,0 +1,46 @@
+{{!--
+Share links at the end of a post (post.hbs). Plain links to each network's
+own share screen: no third-party scripts or cookies. Mastodon has no single
+share URL, so it goes through Share₂Fedi (s2f.kytta.dev), which asks for the
+reader's server and remembers it.
+
+"Copy link" and "Share…" need JavaScript (assets/js/share.js), so they start
+hidden and the script shows each one only where the browser supports it.
+Context: the post.
+--}}
+<section class="gh-share" aria-labelledby="gh-share-title">
+    <h2 class="gh-share-title" id="gh-share-title">Share this post</h2>
+    <ul class="gh-share-list" role="list">
+        <li>
+            <a class="gh-share-button" href="https://www.linkedin.com/sharing/share-offsite/?url={{encode (url absolute="true")}}" target="_blank" rel="noopener">
+                {{> "icons/linkedin"}}<span class="visually-hidden">Share on LinkedIn</span>
+            </a>
+        </li>
+        <li>
+            <a class="gh-share-button" href="https://bsky.app/intent/compose?text={{encode title}}%20{{encode (url absolute="true")}}" target="_blank" rel="noopener">
+                {{> "icons/bluesky"}}<span class="visually-hidden">Share on Bluesky</span>
+            </a>
+        </li>
+        <li>
+            <a class="gh-share-button" href="https://s2f.kytta.dev/?text={{encode title}}%20{{encode (url absolute="true")}}" target="_blank" rel="noopener">
+                {{> "icons/mastodon"}}<span class="visually-hidden">Share on Mastodon</span>
+            </a>
+        </li>
+        <li>
+            <a class="gh-share-button" href="https://x.com/intent/post?text={{encode title}}&amp;url={{encode (url absolute="true")}}" target="_blank" rel="noopener">
+                {{> "icons/x"}}<span class="visually-hidden">Share on X</span>
+            </a>
+        </li>
+        <li hidden data-share-copy-item>
+            <button class="gh-share-button" type="button" data-share-copy="{{url absolute="true"}}">
+                {{> "icons/link"}}<span class="visually-hidden">Copy link</span>
+            </button>
+        </li>
+        <li hidden data-share-native-item>
+            <button class="gh-share-button" type="button" data-share-native data-share-title="{{title}}" data-share-url="{{url absolute="true"}}">
+                {{> "icons/share"}}<span class="visually-hidden">Share…</span>
+            </button>
+        </li>
+    </ul>
+    <p class="gh-share-status" role="status" data-share-status></p>
+</section>

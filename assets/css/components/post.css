@@ -32,6 +32,17 @@
     }
 }
 
+/* AI disclosure note under the share links (#ai-assisted posts). */
+.gh-ai-note {
+    max-inline-size: 60ch;
+    margin: var(--space-8) auto 0;
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+    font-style: italic;
+    line-height: var(--leading-snug);
+    text-align: center;
+}
+
 .gh-post-authors {
     margin-block: var(--space-8);
 }

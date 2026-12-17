@@ -1,0 +1,75 @@
+/* Share links (end of post)
+   A row of round icon buttons under a small label. Brand marks stay in
+   the text colour, so they sit quietly in both themes. The status line
+   announces "Link copied" and holds its space so nothing shifts.
+/* ---------------------------------------------------------- */
+
+.gh-share {
+    --share-size: var(--control-height);
+    --share-icon-size: 1.125rem;
+    --share-text: var(--color-text);
+    --share-border: var(--color-border);
+    --share-hover-text: var(--color-link);
+    --share-hover-border: var(--color-link);
+
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    margin-block: var(--section-space) 0;
+}
+
+.gh-share-title {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.gh-share-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.gh-share-button {
+    display: grid;
+    place-items: center;
+    inline-size: var(--share-size);
+    block-size: var(--share-size);
+    padding: 0;
+    color: var(--share-text);
+    background: none;
+    border: 1px solid var(--share-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+
+    & .gh-icon {
+        inline-size: var(--share-icon-size);
+        block-size: var(--share-icon-size);
+    }
+
+    &:hover,
+    &:focus-visible {
+        --share-text: var(--share-hover-text);
+        --share-border: var(--share-hover-border);
+
+        transition: color 0.15s, border-color 0.15s;
+    }
+
+    &:focus-visible {
+        outline: var(--focus-ring);
+        outline-offset: 2px;
+    }
+}
+
+.gh-share-status {
+    min-block-size: 1lh;
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+}

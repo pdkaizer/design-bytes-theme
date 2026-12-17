@@ -103,6 +103,11 @@
                 "default": false,
                 "description": "Offer the readiness checklist in the sign-up on AI and Design Systems posts."
             },
+            "ai_disclosure": {
+                "type": "text",
+                "default": "This article was written by Peter Kaizer in collaboration with Claude (Anthropic), which assisted with research and outlining. All ideas, editorial decisions and final edits are my own.",
+                "description": "Shown under the share links on posts with the internal tag #ai-assisted."
+            },
             "contact_form_endpoint": {
                 "type": "text",
                 "default": "https://formspree.io/f/mvkakbkz",
