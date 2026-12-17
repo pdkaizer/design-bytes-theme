@@ -35,6 +35,7 @@ Later layers beat earlier ones regardless of specificity.
 @import "components/contact.css" layer(components);
 @import "components/series.css" layer(components);
 @import "components/resource-hero.css" layer(components);
+@import "components/share.css" layer(components);
 @import "components/errors.css" layer(components);
 @import "components/badge.css" layer(components);
 @import "components/theme-toggle.css" layer(components);
