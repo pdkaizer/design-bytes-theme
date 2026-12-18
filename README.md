@@ -91,7 +91,7 @@ To give `/resources/` a hero, switch on **Feature this post** for a Resource in 
 
 ## Deployment
 
-Merging to `main` runs the **Deploy Theme** workflow. It runs the theme checks, then deploys the theme to Ghost Pro using the repository secrets `GHOST_ADMIN_API_URL` and `GHOST_ADMIN_API_KEY`, so a merge to `main` goes live. Routes, redirects and admin settings aren't deployed; change those in Ghost admin. Repository activity is posted to the Design Bytes Custom Theme project in Basecamp.
+Merging to `main` runs the **Deploy Theme** workflow. It runs the theme checks, then deploys the theme to Ghost Pro using the repository secrets `GHOST_ADMIN_API_URL` and `GHOST_ADMIN_API_KEY`, so a merge to `main` goes live. Routes, redirects and admin settings aren't deployed; change those in Ghost admin. Repository activity (pushes, pull requests, deploys) is recorded in the Design Bytes Custom Theme project in Basecamp by the **Basecamp Activity** workflow: as cards in the Done column of the Card Table once the `BASECAMP_CLIENT_ID`, `BASECAMP_CLIENT_SECRET` and `BASECAMP_REFRESH_TOKEN` secrets are set (run `python3 .github/scripts/basecamp-oauth.py` once to set them), otherwise as lines in the project Chat.
 
 ## License
 

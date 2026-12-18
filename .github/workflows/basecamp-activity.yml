@@ -1,6 +1,12 @@
-# Posts repository activity to the "Design Bytes Custom Theme" Basecamp project Chat.
-# Requires the repo secret BASECAMP_CHATBOT_URL: the "lines" URL of a Basecamp chatbot
-# (Chat → ••• → Configure chatbots). Without it, the job skips with a notice.
+# Records repository activity in the "Design Bytes Custom Theme" Basecamp project.
+#
+# Cards: with the repo secrets BASECAMP_CLIENT_ID, BASECAMP_CLIENT_SECRET and
+# BASECAMP_REFRESH_TOKEN (a Basecamp integration from launchpad.37signals.com,
+# redirect URI http://localhost:8765/callback), each event becomes a card in the
+# Done column of the project's Card Table.
+#
+# Chat: otherwise, with BASECAMP_CHATBOT_URL (the "lines" URL of a Basecamp
+# chatbot), each event is posted to the project Chat. With neither, it skips.
 name: Basecamp Activity
 
 on:
@@ -33,10 +39,16 @@ jobs:
       - name: Post activity line
         env:
           BASECAMP_CHATBOT_URL: ${{ secrets.BASECAMP_CHATBOT_URL }}
+          BASECAMP_CLIENT_ID: ${{ secrets.BASECAMP_CLIENT_ID }}
+          BASECAMP_CLIENT_SECRET: ${{ secrets.BASECAMP_CLIENT_SECRET }}
+          BASECAMP_REFRESH_TOKEN: ${{ secrets.BASECAMP_REFRESH_TOKEN }}
+          BASECAMP_REDIRECT_URI: http://localhost:8765/callback
+          # Done column of the project's Card Table.
+          BASECAMP_DONE_CARDS_URL: https://3.basecampapi.com/5471955/buckets/49558412/card_tables/lists/10498227742/cards.json
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$BASECAMP_CHATBOT_URL" ]; then
-            echo "::notice::BASECAMP_CHATBOT_URL is not set; skipping."
+          if [ -z "$BASECAMP_REFRESH_TOKEN" ] && [ -z "$BASECAMP_CHATBOT_URL" ]; then
+            echo "::notice::No Basecamp secrets set; skipping."
             exit 0
           fi
 
@@ -89,7 +101,35 @@ jobs:
             end
           ' "$GITHUB_EVENT_PATH")
 
-          jq -n --arg content "$content" '{content: $content}' \
-            | curl -fsS -X POST -H "Content-Type: application/json" --data @- "$BASECAMP_CHATBOT_URL" \
-            > /dev/null
-          echo "Posted: $content"
+          # Card title: the first line of the content as plain text.
+          title=$(jq -rn --arg c "$content" '
+            $c | split("<br>")[0] | gsub("<[^>]+>"; "")
+            | gsub("&lt;"; "<") | gsub("&gt;"; ">") | gsub("&quot;"; "\"")
+            | gsub("&#39;"; "'"'"'") | gsub("&amp;"; "&")
+            | if length > 120 then .[0:117] + "…" else . end')
+
+          # With the Basecamp API secrets set, add a card to the Done column of
+          # the project's Card Table. Without them, post to Chat as before.
+          if [ -n "$BASECAMP_CLIENT_ID" ] && [ -n "$BASECAMP_CLIENT_SECRET" ] && [ -n "$BASECAMP_REFRESH_TOKEN" ]; then
+            token=$(curl -fsS -X POST "https://launchpad.37signals.com/authorization/token" \
+              --data-urlencode "type=refresh" \
+              --data-urlencode "refresh_token=$BASECAMP_REFRESH_TOKEN" \
+              --data-urlencode "client_id=$BASECAMP_CLIENT_ID" \
+              --data-urlencode "client_secret=$BASECAMP_CLIENT_SECRET" \
+              --data-urlencode "redirect_uri=$BASECAMP_REDIRECT_URI" \
+              | jq -r '.access_token')
+            echo "::add-mask::$token"
+
+            jq -n --arg title "$title" --arg content "$content" '{title: $title, content: $content}' \
+              | curl -fsS -X POST "$BASECAMP_DONE_CARDS_URL" \
+                -H "Authorization: Bearer $token" \
+                -H "Content-Type: application/json" \
+                -H "User-Agent: design-bytes-theme activity (https://github.com/pdkaizer/design-bytes-theme)" \
+                --data @- > /dev/null
+            echo "Card added: $title"
+          else
+            jq -n --arg content "$content" '{content: $content}' \
+              | curl -fsS -X POST -H "Content-Type: application/json" --data @- "$BASECAMP_CHATBOT_URL" \
+              > /dev/null
+            echo "Posted to Chat: $content"
+          fi
